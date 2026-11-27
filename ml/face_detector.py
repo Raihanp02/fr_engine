@@ -60,10 +60,7 @@ class FaceDetectionService:
         self.conf_threshold, self.min_area = conf_threshold, min_area
         p = Path(path)
         if not p.exists():
-            if p.name != "scrfd_500m_bnkps_shape320x320.onnx":
-                raise FileNotFoundError(f"Face detection model not found: {p}")
-            p.parent.mkdir(parents=True, exist_ok=True)
-            download_from_gdrive("<SCRFD_GDRIVE_ID>", str(p))
+            raise FileNotFoundError(f"Face detection model not found at {p}")
         self.face_detection = SCRFDDecoder(model_path=str(p))
 
     def detect(self, frames: list[np.ndarray], min_area: float | None = None, check_alignment: bool = False) -> list[FrameDetections]:

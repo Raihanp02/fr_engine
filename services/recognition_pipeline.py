@@ -1,6 +1,5 @@
 from ml.face_detector import FaceDetector, FaceDetection
 from ml.face_embedder import FaceEmbeddingArcFace
-from index.manager import SnapshotManager
 from domain import Match
 from ml.alignment import align_face, convert_landmark, LIVE_POLICY
 
@@ -19,10 +18,10 @@ class RecognizedFace:
 class RecognitionPipeline:
     def __init__(self, detector: FaceDetector,
                  embedder: FaceEmbeddingArcFace,
-                 index: SnapshotManager,
+                 index_manager,
                  threshold: float = 0.45):
         self.detector, self.embedder = detector, embedder
-        self.index, self.threshold = index, threshold
+        self.index, self.threshold = index_manager, threshold
 
     def process(self, frame: np.ndarray) -> list[RecognizedFace]:
         # 1. detect

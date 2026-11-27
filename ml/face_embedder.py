@@ -14,7 +14,6 @@ class FaceEmbedder(Protocol):
     def get_face_embeddings(self, faces: list[np.ndarray]) -> np.ndarray: ...
 
 class FaceEmbeddingInception:
-    BASE_DIR = Path(__file__).resolve().parents[5]
     def __init__(self, embed_model_path = str(BASE_DIR / ".models" / "inception_resnet_v1.onnx")):
         self.face_embed_model = ort.InferenceSession(embed_model_path)
 
@@ -36,20 +35,10 @@ class FaceEmbeddingInception:
         return blob
     
 class FaceEmbeddingArcFace:
-    BASE_DIR = Path(__file__).resolve().parents[5]
-    GDRIVE_IDS = {
-        "w600k_r50.onnx": "1z6vNMivXh-rciF8ufyeXIZPllEcG5saT",
-        "mobilefacenet.onnx": "1VPtElVGbEQrSgox_HAeXHUbqOsLMXtJ6",
-    }
-
     def __init__(self, embed_model_path=None, providers=None):
-        path = Path(embed_model_path or self.BASE_DIR / ".models" / "mobilefacenet.onnx")
+        path = Path(embed_model_path or Path(".models") / "mobilefacenet.onnx")
         if not path.exists():
-            gid = self.GDRIVE_IDS.get(path.name)
-            if gid is None:
-                raise FileNotFoundError(f"Embedding model not found: {path}")
-            path.parent.mkdir(parents=True, exist_ok=True)
-            download_from_gdrive(gid, str(path))
+            raise FileNotFoundError(f"ArcFace model not found at {path}")
 
         self.session = ort.InferenceSession(
             str(path), providers=providers or ["CPUExecutionProvider"])
