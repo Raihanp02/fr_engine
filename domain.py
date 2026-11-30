@@ -8,13 +8,6 @@ class FaceModelInfo:
     is_active: bool
 
 @dataclass(frozen=True, slots=True)
-class Person:
-    id: int
-    name: str
-    external_ref: str | None = None
-    is_active: bool = True
-
-@dataclass(frozen=True, slots=True)
 class NewEmbedding:
     """Input to FaceRepository.add_embeddings."""
     person_id: int

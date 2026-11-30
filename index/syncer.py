@@ -5,7 +5,8 @@ from dataclasses import dataclass
 
 from index.item_embedder import ItemEmbedder
 from index.image_source import ImageSource
-from index.store import EmbeddingStore, NewFace
+from index.store.protocol import EmbeddingStore
+from index.store.schema import NewFace
 
 log = logging.getLogger(__name__)
 

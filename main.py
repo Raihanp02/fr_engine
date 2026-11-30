@@ -1,9 +1,9 @@
 from services.pipeline_builder import build_pipeline
 from index.image_source import LocalFolderSource
-from index.store import NpzStore
+from index.store.npzstore import NpzStore
 
 def main():
-    print("Hello from fr-engine!")
+    pass
 
 
 if __name__ == "__main__":

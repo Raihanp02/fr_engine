@@ -1,10 +1,7 @@
 
-from ml.face_detector import FaceDetectionService
-from ml.face_embedder import FaceEmbeddingArcFace
 from ml.model_resolver import build_detector, build_embedder
-from index.snapshot import IndexSnapshot
-from index.image_source import LocalFolderSource, ImageSource
-from index.store import NpzStore, EmbeddingStore
+from index.image_source import ImageSource
+from index.store.protocol import EmbeddingStore
 from index.manager import StoreIndexManager
 from index.item_embedder import ItemEmbedder
 from index.syncer import Syncer

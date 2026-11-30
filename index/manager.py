@@ -5,7 +5,7 @@ import threading
 
 from domain import FaceModelInfo
 from index.snapshot import IndexSnapshot
-from index.store import EmbeddingStore
+from index.store.protocol import EmbeddingStore
 from index.syncer import Syncer
 
 log = logging.getLogger(__name__)
