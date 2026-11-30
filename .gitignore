@@ -12,3 +12,9 @@ wheels/
 # Models
 *.pt
 *.onnx
+
+# Images data
+*.jpg
+*.png
+*.jpeg
+*.mp4
