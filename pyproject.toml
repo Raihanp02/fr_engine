@@ -4,4 +4,10 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "boto3>=1.44.15",
+    "numpy>=2.4.6",
+    "onnxruntime>=1.32.0",
+    "opencv-python>=5.1.0.95",
+    "requests>=2.34.2",
+]
