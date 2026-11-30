@@ -1,4 +1,4 @@
-from domain import EmbeddingBatch, Match, PersonInfo
+from src.fr_engine.domain import EmbeddingBatch, Match, PersonInfo
 import faiss
 import numpy as np
 

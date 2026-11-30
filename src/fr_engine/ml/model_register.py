@@ -16,7 +16,7 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
-from errors import ModelNotFoundError
+from src.fr_engine.errors import ModelNotFoundError
 
 log = logging.getLogger(__name__)
 DEFAULT_CACHE = Path.home() / ".cache" / "facerec" / "models"

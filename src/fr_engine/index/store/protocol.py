@@ -1,7 +1,7 @@
 from typing import Iterator, Protocol
 
 from .schema import NewFace
-from domain import EmbeddingBatch, FaceModelInfo, PersonInfo
+from src.fr_engine.domain import EmbeddingBatch, FaceModelInfo, PersonInfo
 from typing import ContextManager, Iterator, Protocol
 
 

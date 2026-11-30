@@ -1,7 +1,7 @@
 
 
-from domain import NewEmbedding, EmbeddingBatch, FaceModelInfo, FaceModelInfo
-from codec import encode_embedding, decode_embedding
+from src.fr_engine.domain import NewEmbedding, EmbeddingBatch, FaceModelInfo, FaceModelInfo
+from src.fr_engine.codec import encode_embedding, decode_embedding
 
 class FaceRepository:
     def __init__(self, engine): self.engine = engine

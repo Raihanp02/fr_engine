@@ -1,14 +1,12 @@
 
-from ml.model_resolver import build_detector, build_embedder
-from index.image_source import ImageSource
-from index.store.protocol import EmbeddingStore
-from index.manager import StoreIndexManager
-from index.item_embedder import ItemEmbedder
-from index.syncer import Syncer
+from src.fr_engine.ml.model_resolver import build_detector, build_embedder
+from src.fr_engine.index.image_source import ImageSource
+from src.fr_engine.index.store.protocol import EmbeddingStore
+from src.fr_engine.index.manager import StoreIndexManager
+from src.fr_engine.index.item_embedder import ItemEmbedder
+from src.fr_engine.index.syncer import Syncer
 
-from dataclasses import dataclass
-
-from services.recognition_pipeline import RecognitionPipeline
+from src.fr_engine.services.recognition_pipeline import RecognitionPipeline
 
 def build_pipeline(detector_name: str, embedder_name: str, image_source: ImageSource, store: EmbeddingStore):
     

@@ -6,8 +6,8 @@ import threading
 import cv2
 import numpy as np
 
-from index.image_source import ImageSource, SourceItem
-from ml.alignment import ENROLL_POLICY, align_face
+from src.fr_engine.index.image_source import ImageSource, SourceItem
+from src.fr_engine.ml.alignment import ENROLL_POLICY, align_face
 
 log = logging.getLogger(__name__)
 
