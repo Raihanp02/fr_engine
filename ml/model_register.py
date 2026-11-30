@@ -16,7 +16,7 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
-from .errors import ModelNotFoundError
+from errors import ModelNotFoundError
 
 log = logging.getLogger(__name__)
 DEFAULT_CACHE = Path.home() / ".cache" / "facerec" / "models"
@@ -44,9 +44,9 @@ def register(spec: ModelSpec, *, replace: bool = False) -> ModelSpec:
 
 # TODO: fill in url= and sha256= for each (host the files on GitHub Releases / HF).
 # Until then, put the .onnx files in the cache dir, or pass a file path instead of a name.
-register(ModelSpec("scrfd_500m", "detector", "scrfd", "scrfd_500m_bnkps_shape320x320.onnx"))
-register(ModelSpec("mobilefacenet", "embedder", "arcface", "mobilefacenet.onnx"))
-register(ModelSpec("w600k_r50", "embedder", "arcface", "w600k_r50.onnx"))
+register(ModelSpec("scrfd_500m", "detector", "scrfd", "scrfd_500m_bnkps_shape320x320.onnx", "https://github.com/Raihanp02/fr_engine/releases/download/v1.0.0/scrfd_500m_bnkps_shape320x320.onnx", "dcd607eb90048da446655114c76118bf1ec894579007a3207a71338136a7e67a"))
+register(ModelSpec("mobilefacenet", "embedder", "arcface", "mobilefacenet.onnx", "https://github.com/Raihanp02/fr_engine/releases/download/v1.0.0/mobilefacenet.onnx", "a6b3024261c35f31dc1706917aaddfde43b8465005be85398564a7381604ae8c"))
+register(ModelSpec("w600k_r50", "embedder", "arcface", "w600k_r50.onnx", "https://github.com/Raihanp02/fr_engine/releases/download/v1.0.0/w600k_r50.onnx", "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43"))
 
 
 def _looks_like_path(ref) -> bool:

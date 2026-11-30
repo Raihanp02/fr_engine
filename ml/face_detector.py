@@ -5,7 +5,6 @@ import cv2
 import logging
 from pathlib import Path
 import requests
-import gdown
 from dataclasses import dataclass, field
 
 logger = logging.getLogger(__name__)
@@ -442,7 +441,7 @@ def squeeze_batch(x):
         return x[0]   # faster than np.squeeze
     return x
 
-def download_from_gdrive(file_id, output_path):
-    """download from google drive"""
-    url = f"https://drive.google.com/uc?id={file_id}"
-    gdown.download(url, output_path, quiet=False)
+# def download_from_gdrive(file_id, output_path):
+#     """download from google drive"""
+#     url = f"https://drive.google.com/uc?id={file_id}"
+#     gdown.download(url, output_path, quiet=False)

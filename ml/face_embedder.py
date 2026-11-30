@@ -3,7 +3,6 @@ import numpy as np
 import onnxruntime as ort
 from pathlib import Path
 import requests
-import gdown
 from typing import Tuple, Protocol
 
 class FaceEmbedder(Protocol):
@@ -14,7 +13,7 @@ class FaceEmbedder(Protocol):
     def get_face_embeddings(self, faces: list[np.ndarray]) -> np.ndarray: ...
 
 class FaceEmbeddingInception:
-    def __init__(self, embed_model_path = str(BASE_DIR / ".models" / "inception_resnet_v1.onnx")):
+    def __init__(self, embed_model_path = str(Path(".models") / "inception_resnet_v1.onnx")):
         self.face_embed_model = ort.InferenceSession(embed_model_path)
 
     def get_face_embedding(self, frame):
@@ -64,7 +63,7 @@ class FaceEmbeddingArcFace:
     def get_face_embedding(self, face: np.ndarray) -> np.ndarray:
         return self.get_face_embeddings([face])[0]
     
-def download_from_gdrive(file_id, output_path):
-    """download from google drive"""
-    url = f"https://drive.google.com/uc?id={file_id}"
-    gdown.download(url, output_path, quiet=False)
+# def download_from_gdrive(file_id, output_path):
+#     """download from google drive"""
+#     url = f"https://drive.google.com/uc?id={file_id}"
+#     gdown.download(url, output_path, quiet=False)
