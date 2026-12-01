@@ -5,7 +5,7 @@ import numpy as np
 class FaceModelInfo:
     version: str
     dim: int
-    is_active: bool
+    is_active: bool = True
 
 @dataclass(frozen=True, slots=True)
 class NewEmbedding:

@@ -8,8 +8,8 @@ from typing import Iterator
 from sqlalchemy import text
 import numpy as np
 
-from src.fr_engine.domain import EmbeddingBatch, FaceModelInfo, PersonInfo
-from src.fr_engine.index.store.schema import NewFace
+from fr_engine.domain import EmbeddingBatch, FaceModelInfo, PersonInfo
+from fr_engine.index.store.schema import NewFace
 
 SCHEMA = [
     """CREATE TABLE IF NOT EXISTS face_models (

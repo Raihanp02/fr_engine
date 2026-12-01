@@ -3,10 +3,10 @@ from __future__ import annotations
 import logging
 import threading
 
-from src.fr_engine.domain import FaceModelInfo
-from src.fr_engine.index.snapshot import IndexSnapshot
-from src.fr_engine.index.store.protocol import EmbeddingStore
-from src.fr_engine.index.syncer import Syncer
+from fr_engine.domain import FaceModelInfo
+from fr_engine.index.snapshot import IndexSnapshot
+from fr_engine.index.store.protocol import EmbeddingStore
+from fr_engine.index.syncer import Syncer
 
 log = logging.getLogger(__name__)
 

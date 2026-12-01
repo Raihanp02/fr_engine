@@ -16,8 +16,8 @@ from typing import Iterator
 
 import numpy as np
 
-from src.fr_engine.domain import EmbeddingBatch, FaceModelInfo, PersonInfo
-from src.fr_engine.index.store.schema import NewFace
+from fr_engine.domain import EmbeddingBatch, FaceModelInfo, PersonInfo
+from fr_engine.index.store.schema import NewFace
 
 log = logging.getLogger(__name__)
 

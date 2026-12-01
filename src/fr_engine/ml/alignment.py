@@ -33,10 +33,10 @@ ARC_TEMPLATE = np.array([
     [70.7299, 92.2041],   # right mouth corner
 ], dtype=np.float32)
 
-ENROLL_POSE = PosePolicy(max_roll_deg=15, max_yaw=0.15, pitch_range=(0.6, 1.6))
+ENROLL_POSE = PosePolicy(max_roll_deg=25, max_yaw=0.25, pitch_range=(0.45, 2.0))
 LIVE_POSE   = PosePolicy(max_roll_deg=35, max_yaw=0.35, pitch_range=(0.4, 2.5))
 
-ENROLL_POLICY = AlignPolicy(max_err=0.06, max_roll_deg=20, min_eye_px=40, pose=ENROLL_POSE)
+ENROLL_POLICY = AlignPolicy(max_err=0.10, max_roll_deg=30, min_eye_px=30, pose=ENROLL_POSE)
 LIVE_POLICY   = AlignPolicy(max_err=0.15, max_roll_deg=45, min_eye_px=20, pose=LIVE_POSE)
 
 TEMPLATE_EYE_DIST = float(np.linalg.norm(ARC_TEMPLATE[0] - ARC_TEMPLATE[1]))
@@ -108,7 +108,7 @@ def align_face(image, landmarks, policy: AlignPolicy) -> AlignResult:
     aligned = cv2.warpAffine(image, M, (112, 112), borderValue=0)
     return AlignResult(aligned, True, None, err, roll, eye_px)
 
-def convert_landmark(self, landmarks, bbox):
+def convert_landmark(landmarks, bbox):
     x1, y1, x2, y2 = bbox
     
     new_landmarks = landmarks.copy()   # <- important

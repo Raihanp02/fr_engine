@@ -3,10 +3,10 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 
-from src.fr_engine.index.item_embedder import ItemEmbedder
-from src.fr_engine.index.image_source import ImageSource
-from src.fr_engine.index.store.protocol import EmbeddingStore
-from src.fr_engine.index.store.schema import NewFace
+from fr_engine.index.item_embedder import ItemEmbedder
+from fr_engine.index.image_source import ImageSource
+from fr_engine.index.store.protocol import EmbeddingStore
+from fr_engine.index.store.schema import NewFace
 
 log = logging.getLogger(__name__)
 

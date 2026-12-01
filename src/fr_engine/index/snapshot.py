@@ -1,4 +1,4 @@
-from src.fr_engine.domain import EmbeddingBatch, Match, PersonInfo
+from fr_engine.domain import EmbeddingBatch, Match, PersonInfo
 import faiss
 import numpy as np
 
@@ -37,3 +37,7 @@ class IndexSnapshot:
             return Match(None, score)
         pid = self.id_to_person[eid]
         return Match(pid, score, eid, person=self.persons.get(pid))
+
+    @property
+    def size(self) -> int:
+        return int(self.index.ntotal)   

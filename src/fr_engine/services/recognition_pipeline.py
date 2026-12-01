@@ -1,7 +1,7 @@
-from src.fr_engine.ml.face_detector import FaceDetector, FaceDetection
-from src.fr_engine.ml.face_embedder import FaceEmbeddingArcFace
-from src.fr_engine.domain import Match
-from src.fr_engine.ml.alignment import align_face, convert_landmark, LIVE_POLICY
+from fr_engine.ml.face_detector import FaceDetector, FaceDetection
+from fr_engine.ml.face_embedder import FaceEmbeddingArcFace
+from fr_engine.domain import Match
+from fr_engine.ml.alignment import align_face, convert_landmark, LIVE_POLICY
 
 from dataclasses import dataclass
 import numpy as np
