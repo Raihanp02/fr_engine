@@ -19,7 +19,7 @@ def build_pipeline(detector_name: str, embedder_name: str, image_source: ImageSo
     manager = StoreIndexManager(store, FaceModelInfo(embedder.model_version, embedder.dim), syncer=syncer)
     manager.start()
 
-    pipeline = RecognitionPipeline(detector, embedder, manager)
+    pipeline = RecognitionPipeline(detector, embedder, manager._snap, threshold=0.5)
 
     return pipeline
 

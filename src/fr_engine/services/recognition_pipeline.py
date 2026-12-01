@@ -18,10 +18,10 @@ class RecognizedFace:
 class RecognitionPipeline:
     def __init__(self, detector: FaceDetector,
                  embedder: FaceEmbeddingArcFace,
-                 index_manager,
+                 snapshot,
                  threshold: float = 0.45):
         self.detector, self.embedder = detector, embedder
-        self.index, self.threshold = index_manager, threshold
+        self.snapshot, self.threshold = snapshot, threshold
 
     def process(self, frame: np.ndarray) -> list[RecognizedFace]:
         # 1. detect
@@ -46,8 +46,7 @@ class RecognitionPipeline:
         embs = self.embedder.get_face_embeddings(aligned)
 
         # 4. search against one snapshot reference
-        snap = self.index.snapshot
         return failed_results + [
-            RecognizedFace(detection=f, match=snap.search(e, threshold=self.threshold))
+            RecognizedFace(detection=f, match=self.snapshot.search(e, threshold=self.threshold))
             for f, e in zip(faces, embs)
         ]
