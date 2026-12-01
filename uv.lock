@@ -227,13 +227,12 @@ wheels = [
 [[package]]
 name = "fr-engine"
 version = "0.1.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "boto3" },
     { name = "faiss-cpu" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "onnxruntime" },
     { name = "opencv-python" },
     { name = "requests" },
 ]
@@ -255,7 +254,6 @@ requires-dist = [
     { name = "boto3", specifier = ">=1.44.15" },
     { name = "faiss-cpu", specifier = ">=1.16.0" },
     { name = "numpy", specifier = ">=2.4.6" },
-    { name = "onnxruntime", specifier = ">=1.32.0" },
     { name = "onnxruntime", marker = "extra == 'cpu'", specifier = ">=1.17" },
     { name = "onnxruntime-gpu", marker = "extra == 'gpu'", specifier = ">=1.17" },
     { name = "opencv-python", specifier = ">=5.1.0.95" },
