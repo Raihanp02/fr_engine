@@ -19,7 +19,7 @@ from pathlib import Path
 from src.fr_engine.errors import ModelNotFoundError
 
 log = logging.getLogger(__name__)
-DEFAULT_CACHE = Path(".models/")
+DEFAULT_CACHE = Path(".models")
 
 
 @dataclass(frozen=True, slots=True)
